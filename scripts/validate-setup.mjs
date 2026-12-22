@@ -27,6 +27,17 @@ assert(
   config.mcp?.servers?.["chrome-devtools"]?.command?.some((value) => value === "chrome-devtools-mcp@1.6.0"),
   "chrome-devtools MCP must use the pinned 1.6.0 version",
 );
+const googleFontsMcp = config.mcp?.servers?.["google-fonts"];
+assert(googleFontsMcp?.command?.includes("google-fonts-mcp==1.4.1"), "google-fonts MCP must use pinned version 1.4.1");
+assert(
+  googleFontsMcp?.timeout?.startup > 0 && googleFontsMcp?.timeout?.catalog > 0 && googleFontsMcp?.timeout?.execution > 0,
+  "google-fonts MCP must define positive startup, catalog, and execution timeouts",
+);
+const googleFontsSkillDir = path.join(root, "skills", "google-fonts");
+assert(fs.existsSync(path.join(googleFontsSkillDir, "SKILL.md")), "google-fonts skill file is missing");
+for (const file of ["data/fonts.csv", "data/pairings.csv", "data/scales.csv", "references/pairing-principles.md", "references/typographic-rhythm.md", "scripts/search.py", "scripts/generate-css.py", "scripts/core.py", "src/google_fonts_mcp/core.py"]) {
+  assert(fs.existsSync(path.join(googleFontsSkillDir, file)), `google-fonts skill asset is missing: ${file}`);
+}
 
 const agentNames = new Set(["conductor", "architect", "researcher", "builder", "reviewer"]);
 

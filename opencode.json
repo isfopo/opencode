@@ -165,27 +165,30 @@
       }
     }
   },
-  "plugins": ["./plugins/notify"],
+  "plugins": [
+    "opencode-mem",
+    "./plugins/notify"
+  ],
   "mcp": {
     "servers": {
       "mcpjungle": {
         "type": "remote",
         "url": "https://tools.lhun.net/v0/groups/engineering/mcp",
-        "disabled": false,
         "timeout": {
+          "startup": 15000,
           "catalog": 15000,
           "execution": 15000
         }
       },
       "chrome-devtools": {
-        "type": "local",
         "command": [
           "npx",
           "-y",
           "chrome-devtools-mcp@1.6.0"
         ],
-        "disabled": false,
+        "type": "local",
         "timeout": {
+          "startup": 15000,
           "catalog": 15000,
           "execution": 15000
         }
@@ -193,11 +196,10 @@
       "headroom": {
         "type": "local",
         "command": [
-          "C:\\Users\\isaac\\.local\\bin\\headroom.EXE",
+          "C:\\Users\\ipoole\\.local\\bin\\headroom.EXE",
           "mcp",
           "serve"
-        ],
-        "disabled": false
+        ]
       },
       "serena": {
         "type": "local",
@@ -212,8 +214,21 @@
           "agent",
           "--open-web-dashboard",
           "False"
+        ]
+      },
+      "google-fonts": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "google-fonts-mcp==1.4.1",
+          "google-fonts-mcp"
         ],
-        "disabled": false
+        "timeout": {
+          "startup": 60000,
+          "catalog": 15000,
+          "execution": 15000
+        }
       }
     }
   }
