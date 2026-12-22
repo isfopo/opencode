@@ -230,6 +230,14 @@
           "execution": 15000
         }
       }
+    },
+    "solidcraft": {
+      "command": [
+        "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
     }
   }
 }
